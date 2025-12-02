@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react";
+import { toast } from "react-fox-toast";
 
 // Utils
 import { formatDate } from "@/utils/format";
@@ -48,51 +49,42 @@ export default function EmailHistory() {
 
     const [emails, setEmails] = useState<Email[]>([])
     const [isLoading, setIsLoading] = useState(true)
-    const [cursors, setCursors] = useState<string[]>([""])
-    const [currentPageIndex, setCurrentPageIndex] = useState(0)
+    const [currentPageIndex, setCurrentPageIndex] = useState(1)
     const [hasMore, setHasMore] = useState(false)
 
     useEffect(() => {
         fetchEmails()
     }, [])
 
-    const fetchEmails = async (cursor?: string) => {
+    const fetchEmails = async () => {
         setIsLoading(true)
         try {
-            const url = new URL("/api/list-emails", window.location.origin)
-            if (cursor) {
-                url.searchParams.append("cursor", cursor)
-            }
-
-            const response = await fetch(url.toString())
+            const response = await fetch(`/api/list-emails?page=${currentPageIndex}`)
             const data = await response.json()
 
             if (response.ok) {
                 setEmails(data.data.data || [])
                 setHasMore(data.data.has_more || false)
             } else {
-                alert(data.error || "Failed to fetch emails")
+                toast.error(data.error || "Failed to fetch emails")
             }
         } catch (err) {
-            alert("An error occurred while fetching emails")
+            toast.error("An error occurred while fetching emails")
         } finally {
             setIsLoading(false)
         }
     }
 
-    const handleNextPage = async (nextCursor: string) => {
-        const newIndex = currentPageIndex + 1
-        const updatedCursors = [...cursors]
-        updatedCursors[newIndex] = nextCursor
-        setCursors(updatedCursors)
-        setCurrentPageIndex(newIndex)
-        await fetchEmails(nextCursor)
+    const handleNextPage = async () => {
+        const newIndex = currentPageIndex + 1;
+        setCurrentPageIndex(newIndex);
+        await fetchEmails();
     }
 
     const handlePreviousPage = () => {
-        const newIndex = currentPageIndex - 1
-        setCurrentPageIndex(newIndex)
-        fetchEmails(cursors[newIndex] || "")
+        const newIndex = currentPageIndex - 1;
+        setCurrentPageIndex(newIndex);
+        fetchEmails();
     }
 
     const getStatusConfig = (status: string) => {
@@ -106,7 +98,7 @@ export default function EmailHistory() {
                     <CardTitle>Email History</CardTitle>
                     <CardDescription className="mt-0.5">View all sent emails and their delivery status</CardDescription>
                 </div>
-                <Button onClick={() => fetchEmails(cursors[currentPageIndex])} disabled={isLoading} variant="outline" size="sm" className="gap-2 bg-transparent">
+                <Button onClick={() => fetchEmails()} disabled={isLoading} variant="outline" size="sm" className="gap-2 bg-transparent">
                     <RefreshCw className={`size-4 ${isLoading ? "animate-spin" : ""}`} />
                     {isLoading ? "Refreshing..." : "Refresh"}
                 </Button>
@@ -176,22 +168,17 @@ export default function EmailHistory() {
                             })}
                         </div>
 
-                        {emails.length === 20 && (
-                            <div className="flex justify-between items-center mt-6 pt-4 border-border border-t">
-                                <Button onClick={handlePreviousPage} disabled={currentPageIndex === 0 || isLoading} variant="outline" size="sm" className="gap-2 bg-transparent">
-                                    <ChevronLeft className="size-4" />
-                                    Previous
-                                </Button>
-                                <span className="text-muted-foreground text-sm">Page {currentPageIndex + 1}</span>
-                                <Button onClick={() => {
-                                    const lastEmail = emails[emails.length - 1]
-                                    handleNextPage(lastEmail.id)
-                                }} disabled={!hasMore || isLoading} variant="outline" size="sm" className="gap-2">
-                                    Next
-                                    <ChevronRight className="size-4" />
-                                </Button>
-                            </div>
-                        )}
+                        <div className="flex justify-between items-center mt-8">
+                            <Button onClick={handlePreviousPage} disabled={currentPageIndex === 1 || isLoading} variant="outline" size="sm" className="gap-2 bg-transparent disabled:cursor-not-allowed">
+                                <ChevronLeft className="size-4" />
+                                Previous
+                            </Button>
+                            <span className="text-muted-foreground text-sm">Page {currentPageIndex}</span>
+                            <Button onClick={() => { handleNextPage() }} disabled={!hasMore || isLoading} variant="outline" size="sm" className="gap-2 disabled:cursor-not-allowed">
+                                Next
+                                <ChevronRight className="size-4" />
+                            </Button>
+                        </div>
                     </>
                 )}
             </CardContent>

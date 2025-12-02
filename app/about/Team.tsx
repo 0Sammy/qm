@@ -224,7 +224,6 @@ export default function Team() {
                         </motion.div>
                     ))}
                 </motion.div>
-                <h3 className='mt-16 mb-8 font-semibold text-xl md:text-2xl xl:text-3xl tracking-tighter montserrat'>Additional Leadership Members</h3>
                 {otherTeamMembers.map((member) => (
                     <motion.div id={member.name} key={member.id} variants={itemVariants} className="group my-2">
                         <div className="bg-card hover:shadow-lg p-4 md:p-5 border border-border hover:border-secondary transition-all duration-300">
