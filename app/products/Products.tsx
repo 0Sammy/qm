@@ -138,7 +138,7 @@ const productsData: ProductDetail[] = [
         useCases: ['Aluminum production', 'Steel manufacturing', 'Power generation', 'Electrode production'],
         icon: <Zap className="size-6" />,
         color: 'from-gray-700 to-gray-800',
-        backgroundImage: "/dg.jpg"
+        backgroundImage: "/coke.webp"
     },
 ]
 

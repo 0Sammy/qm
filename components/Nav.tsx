@@ -61,7 +61,7 @@ const Nav = () => {
                     <p>Mail: <span className="font-semibold">info@qmfuels.kz</span></p>
                 </div>
                 <div className="flex justify-end items-center gap-x-5 bg-primary px-4 md:px-6 2xl:px-12 xl:px-8 py-2 text-background">
-                    <Link className="hidden md:block hover:text-accent text-sm duration-300" href="/suppliers">Suppliers</Link>
+                    <Link className="hidden md:block hover:text-accent text-sm duration-300" href="/suppliers">Supplies</Link>
                     <Link className="hidden md:block hover:text-accent text-sm duration-300" href="/sustainability">Sustainability / ESG</Link>
                     <ThemeToggle />
                     <GTranslate />

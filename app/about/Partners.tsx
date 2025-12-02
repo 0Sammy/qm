@@ -52,11 +52,11 @@ const Partners = () => {
             description: "Banking and financial services partners",
             companies: [
                 "Halyk Bank Kazakhstan",
-                "First Heartland Bank Kazakhstan",
+                "Bank RBK",
                 "HSBC",
                 "Standard Chartered",
             ],
-            logos: ["halyk.png", "first.jpg", "hsbc.png", "standard.png"]
+            logos: ["halyk.png", "rbk.jpg", "hsbc.png", "standard.png"]
         },
         {
             category: "Trading Partners",

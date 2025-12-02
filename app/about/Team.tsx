@@ -13,6 +13,16 @@ type TeamMember = {
     bio: string
 }
 
+type OtherTeamMember = {
+    id: number
+    name: string
+    role: string
+    expertise: string
+    experience: string
+    bio: string
+}
+
+
 const teamMembers: TeamMember[] = [
 
     {
@@ -86,6 +96,49 @@ const teamMembers: TeamMember[] = [
         experience: "10+ Years",
         image: "/directorOfCorporate.jpeg",
         bio: "Manages external communications and public relations to strengthen corporate reputation."
+    }
+]
+
+const otherTeamMembers: OtherTeamMember[] = [
+    {
+        id: 9,
+        name: "Aidos Mukhtarov",
+        role: "Executive Director",
+        expertise: "Corporate Strategy & Investments",
+        experience: "15+ Years",
+        bio: "Drives corporate strategy and investment initiatives to accelerate business growth.",
+    },
+    {
+        id: 10,
+        name: "Murat Kassenov",
+        role: "Board Member",
+        expertise: "Corporate Affairs & Government Relations",
+        experience: "18+ Years",
+        bio: "Manages corporate affairs and governmental relationships to ensure regulatory compliance.",
+    },
+    {
+        id: 11,
+        name: "Dauren Beketov",
+        role: "Chief Financial Officer",
+        expertise: "Financial Management & Operations",
+        experience: "16+ Years",
+        bio: "Oversees financial strategy and operational efficiency across all business units.",
+    },
+    {
+        id: 12,
+        name: "Almaz Kuzhagaliyev",
+        role: "Director of Marketing and Logistics",
+        expertise: "Marketing & Logistics Operations",
+        experience: "14+ Years",
+        bio: "Leads marketing initiatives and logistics operations to ensure seamless product delivery.",
+    },
+    {
+        id: 13,
+        name: "Ruslan Michael Khassanev",
+        role: "Chief Legal Officer (CLO) & Executive Board Member – Commercial",
+        expertise: "Commercial & Maritime Law; International Oil Trade; Regulatory Compliance",
+        experience: "12+ years",
+        bio: "Senior legal executive advising on regulatory compliance, high‑value contracts, dispute resolution, and board-level governance for cross‑border oil and maritime transactions."
     }
 ]
 
@@ -171,6 +224,24 @@ export default function Team() {
                         </motion.div>
                     ))}
                 </motion.div>
+                <h3 className='mt-16 mb-8 font-semibold text-xl md:text-2xl xl:text-3xl tracking-tighter montserrat'>Additional Leadership Members</h3>
+                {otherTeamMembers.map((member) => (
+                    <motion.div id={member.name} key={member.id} variants={itemVariants} className="group my-2">
+                        <div className="bg-card hover:shadow-lg p-4 md:p-5 border border-border hover:border-secondary transition-all duration-300">
+                            <div className="flex md:flex-row flex-col md:justify-between md:items-start gap-2 md:gap-4">
+                                <div className="flex-1">
+                                    <h4 className="font-bold text-foreground text-base md:text-lg">{member.name}</h4>
+                                    <p className="mt-1 font-semibold text-accent text-sm md:text-base">{member.role}</p>
+                                </div>
+                                <div className="text-right">
+                                    <p className="font-semibold text-muted-foreground text-xs md:text-sm">{member.experience}</p>
+                                    <p className="mt-1 text-accent text-xs italic">{member.expertise}</p>
+                                </div>
+                            </div>
+                            <p className="mt-3 text-muted-foreground text-xs md:text-sm">{member.bio}</p>
+                        </div>
+                    </motion.div>
+                ))}
             </div>
         </section>
     )

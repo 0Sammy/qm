@@ -4,6 +4,7 @@ import { Montserrat, Raleway } from "next/font/google";
 //Components
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Toast from "@/components/Toast";
 
 //Styles
 import "./globals.css";
@@ -40,13 +41,6 @@ export const metadata: Metadata = {
 
   authors: [{ name: "TOO Qazaqstan Marine Fuels" }],
   creator: "TOO Qazaqstan Marine Fuels",
-
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
 
   robots: {
     index: true,
@@ -105,6 +99,7 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
+        <Toast />
       </body>
     </html>
   );

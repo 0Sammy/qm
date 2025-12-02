@@ -18,7 +18,7 @@ export default function Footer() {
 
   const companyLinks = [
     { label: "Contact Us", href: "/contact" },
-    { label: "Suppliers/Procurement", href: "/suppliers" },
+    { label: "Supplies/Procurement", href: "/supplies" },
   ]
 
   const legalLinks = [

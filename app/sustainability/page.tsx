@@ -5,7 +5,7 @@ import Sustainability from "./Sustainability";
 const page = () => {
     return (
         <main>
-            <HeroSection title="Sustainability" backgroundImage="/supplier.jpg" description="TOO Qazaqstan Marine Fuels Sustainability and ESG" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Suppliers", href: "/sustainability" }]} />
+            <HeroSection title="Sustainability" backgroundImage="/supplier.jpg" description="TOO Qazaqstan Marine Fuels Sustainability and ESG" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Supplies", href: "/sustainability" }]} />
             <Sustainability />
         </main>
     );
